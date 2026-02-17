@@ -1,0 +1,32 @@
+# Configuration for Business Performance Monitor
+
+data_sources:
+  finance_api:
+    endpoint: "http://finance_api/v1/reports"
+    params:
+      api_key: "${FINANCE_API_KEY}"
+      start_date: "2023-01-01"
+      end_date: "2023-12-31"
+
+  operations_db:
+    driver: "sqlite"
+    database: "operations.db"
+    query: "SELECT * FROM performanceMetrics WHERE date >= ?"
+
+processing:
+  timezone:
+    default: "UTC"
+    aware: true
+
+analysis:
+  models:
+    isolation_forest:
+      n_estimators: 100
+      contamination: 0.1
+
+logging:
+  level: INFO
+  handlers:
+    - type: file
+      filename: performance_monitor.log
+    - type: console
